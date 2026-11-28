@@ -446,7 +446,7 @@ impl From<&crate::theme::Theme> for InputStyle {
             text_fg: p.text,
             cursor_fg: p.primary,
             placeholder_fg: p.text_placeholder,
-            cursor_mode: CursorMode::Terminal,
+            cursor_mode: CursorMode::Block,
         }
     }
 }
@@ -645,8 +645,6 @@ mod tests {
     fn render_to_string(st: &InputState, width: u16) -> String {
         let mut term = Terminal::new(TestBackend::new(width, 3)).unwrap();
         term.draw(|f| {
-            // Pin Block mode: the default style now uses the terminal cursor,
-            // which draws no `│` glyph into the buffer.
             Input::new(st)
                 .style(InputStyle::default().cursor_mode(CursorMode::Block))
                 .render_stateful(f.area(), f.buffer_mut());
